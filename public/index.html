@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Job board</title>
+    <style>
+      * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+        }
+        body {
+          font-family: system-ui, sans-serif;
+          background-color: #f5f7fa;
+          color: #1e293b;
+          max-width: 1200px;
+          margin: 0 auto;
+          padding: 30px;
+        }
+        h1 {
+          margin-bottom: 30px;
+        }
+        .container {
+          display: grid;
+          grid-template-columns: 3fr 2fr;
+          gap: 30px;
+        }
+        .all-jobs,
+        .saved-jobs {
+          background-color: white;
+          padding: 24px;
+          border-radius: 12px;
+          border: 1px solid #e2e8f0;
+          align-self: start;
+        }
+        h2 {
+          margin-bottom: 20px;
+          font-size: 22px;
+        }
+        input {
+          width: 100%;
+          padding: 12px;
+          font-size: 15px;
+          border: 1px solid #cbd5e1;
+          border-radius: 8px;
+          margin-bottom: 10px;
+        }
+        input:focus {
+          outline: 2px solid #2563eb;
+        }
+        li {
+          list-style: none;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 15px;
+          border: 1px solid #e2e8f0;
+          border-radius: 8px;
+          padding: 16px;
+          margin-top: 12px;
+          transition: border-color 0.2s;
+        }
+        li:hover {
+          border-color: #94a3b8;
+        }
+        button {
+          padding: 9px 16px;
+          border: none;
+          border-radius: 6px;
+          background-color: #2563eb;
+          color: white;
+          cursor: pointer;
+          font-size: 14px;
+          transition: background-color 0.2s;
+          min-width: 80px;
+          flex-shrink: 0;
+        }
+        button:hover {
+          background-color: #1d4ed8;
+        }
+        button:disabled {
+          background-color: #e2e8f0;
+          color: #475569;
+          cursor: default;
+        }
+        .remove-btn {
+          background-color: #fee2e2;
+          color: #dc2626;
+        }
+        .remove-btn:hover {
+          background-color: #fecaca;
+        }
+        #empty {
+          color: #64748b;
+          font-size: 15px;
+        }
+        #message {
+          color: #dc2626;
+          margin-top: 15px;
+        }
+        @media (max-width: 850px) {
+          .container {
+            grid-template-columns: 1fr;
+          }
+          body {
+            padding: 15px;
+          }
+          .all-jobs,
+          .saved-jobs {
+            padding: 16px;
+          }
+        }
+    </style>
+  </head>
+  <body>
+    <h1>Job Board</h1>
+    <div class="container">
+      <div class="all-jobs">
+        <h2>All Jobs</h2>
+        <input type="text" id="search" placeholder="Search by title, company or place" aria-label="Search jobs"/>
+        <ul id="jobs"></ul>
+      </div>
+      <div class="saved-jobs">
+        <h2>Saved Jobs (<span id="count">0</span>)</h2>
+        <p id="empty">No jobs saved yet.</p>
+        <ul id="saved"></ul>
+      </div>
+    </div>
+    <p id="message" role="alert"></p>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
